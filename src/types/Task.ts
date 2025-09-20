@@ -1,12 +1,23 @@
-// TODO: Complete the Task interface
-// Hint: What properties should a task have?
-
+// Main Task interface used throughout the app
+// Represents a single task with all required properties
+// Used for rendering, state management, and CRUD operations
 export interface Task {
-  // Add your interface definition here
+  id: string;
+  title: string;
+  description?: string;
+  priority: Priority;
+  completed: boolean;
+  dueDate: string; // ISO string
 }
 
-export type Priority = 'high' | 'medium' | 'low';
+// Priority levels for tasks (used for color coding and sorting)
+export type Priority = "high" | "medium" | "low";
 
+// Data used for creating/editing a task (form)
+// Used in TaskForm and for add/edit logic
 export type TaskFormData = {
-  // Add form data interface here
+  title: string;
+  description?: string;
+  priority: Priority;
+  dueDate: string;
 };
